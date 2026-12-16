@@ -1,0 +1,117 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/projects/programlab14/ProgramTestLab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/d/projects/programlab14/ProgramTestLab14
+configfile: pyproject.toml
+collecting ... collected 27 items
+
+tests_ai/test_validators.py::test_email_valid[user@example.com] PASSED   [  3%]
+tests_ai/test_validators.py::test_email_valid[a@b.co] PASSED             [  7%]
+tests_ai/test_validators.py::test_email_valid[first.last@mail.example.mn] PASSED [ 11%]
+tests_ai/test_validators.py::test_email_rule1_no_at_sign[] PASSED        [ 14%]
+tests_ai/test_validators.py::test_email_rule1_no_at_sign[userexample.com] PASSED [ 18%]
+tests_ai/test_validators.py::test_email_rule1_more_than_one_at_sign[a@b@example.com] FAILED [ 22%]
+tests_ai/test_validators.py::test_email_rule1_more_than_one_at_sign[a@@example.com] FAILED [ 25%]
+tests_ai/test_validators.py::test_email_rule2_domain_without_dot[user@localhost] FAILED [ 29%]
+tests_ai/test_validators.py::test_email_rule2_domain_without_dot[first.last@domain] FAILED [ 33%]
+tests_ai/test_validators.py::test_email_rule2_domain_without_dot[user@] FAILED [ 37%]
+tests_ai/test_validators.py::test_email_rule2_domain_starting_with_dot PASSED [ 40%]
+tests_ai/test_validators.py::test_email_rule3_empty_local_part FAILED    [ 44%]
+tests_ai/test_validators.py::test_email_rule4_test_domain_rejected PASSED [ 48%]
+tests_ai/test_validators.py::test_email_rule4_test_domain_uppercase_rejected FAILED [ 51%]
+tests_ai/test_validators.py::test_email_rule4_similar_domains_accepted[user@mytest.com] PASSED [ 55%]
+tests_ai/test_validators.py::test_email_rule4_similar_domains_accepted[user@test.com.mn] PASSED [ 59%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[] PASSED [ 62%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[abc] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[abc1234] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[1234567] PASSED [ 74%]
+tests_ai/test_validators.py::test_password_missing_digit_or_letter_is_medium[abcdefgh] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_missing_digit_or_letter_is_medium[12345678] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_missing_digit_or_letter_is_medium[!@#$%^&*] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[abcdefg1] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[1234567a] PASSED [ 92%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[abc123!@#] PASSED [ 96%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ test_email_rule1_more_than_one_at_sign[a@b@example.com] ____________
+
+email = 'a@b@example.com'
+
+    @pytest.mark.parametrize("email", ["a@b@example.com", "a@@example.com"])
+    def test_email_rule1_more_than_one_at_sign(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@example.com')
+
+tests_ai/test_validators.py:25: AssertionError
+____________ test_email_rule1_more_than_one_at_sign[a@@example.com] ____________
+
+email = 'a@@example.com'
+
+    @pytest.mark.parametrize("email", ["a@b@example.com", "a@@example.com"])
+    def test_email_rule1_more_than_one_at_sign(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@example.com')
+
+tests_ai/test_validators.py:25: AssertionError
+_____________ test_email_rule2_domain_without_dot[user@localhost] ______________
+
+email = 'user@localhost'
+
+    @pytest.mark.parametrize("email", ["user@localhost", "first.last@domain", "user@"])
+    def test_email_rule2_domain_without_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai/test_validators.py:31: AssertionError
+____________ test_email_rule2_domain_without_dot[first.last@domain] ____________
+
+email = 'first.last@domain'
+
+    @pytest.mark.parametrize("email", ["user@localhost", "first.last@domain", "user@"])
+    def test_email_rule2_domain_without_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@domain')
+
+tests_ai/test_validators.py:31: AssertionError
+__________________ test_email_rule2_domain_without_dot[user@] __________________
+
+email = 'user@'
+
+    @pytest.mark.parametrize("email", ["user@localhost", "first.last@domain", "user@"])
+    def test_email_rule2_domain_without_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@')
+
+tests_ai/test_validators.py:31: AssertionError
+______________________ test_email_rule3_empty_local_part _______________________
+
+    def test_email_rule3_empty_local_part():
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:41: AssertionError
+_______________ test_email_rule4_test_domain_uppercase_rejected ________________
+
+    def test_email_rule4_test_domain_uppercase_rejected():
+        # Домэйн нэр том, жижиг үсэг ялгадаггүй тул TEST.COM нь мөн test.com.
+>       assert is_valid_email("A@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_rule1_more_than_one_at_sign[a@b@example.com]
+FAILED tests_ai/test_validators.py::test_email_rule1_more_than_one_at_sign[a@@example.com]
+FAILED tests_ai/test_validators.py::test_email_rule2_domain_without_dot[user@localhost]
+FAILED tests_ai/test_validators.py::test_email_rule2_domain_without_dot[first.last@domain]
+FAILED tests_ai/test_validators.py::test_email_rule2_domain_without_dot[user@]
+FAILED tests_ai/test_validators.py::test_email_rule3_empty_local_part - Asser...
+FAILED tests_ai/test_validators.py::test_email_rule4_test_domain_uppercase_rejected
+========================= 7 failed, 20 passed in 1.79s =========================

@@ -14,5 +14,15 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Self-healing: #loginBtn алга болсны дараа AI-ийн санал болгосон локатор (prompts/ajil3.md)
+test(`AI-ийн зассан локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  const button = page.locator('button[type="submit"]');
+  await expect(button).toHaveText('Нэвтрэх');   // өөр товч руу «эдгэрсэн» бол энд унана
+  await button.click();
+});
+
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});

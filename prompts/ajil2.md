@@ -27,7 +27,7 @@ is_valid_email ба password_strength функцэд pytest тестүүд би�
 
 ## 2б. Зөвхөн код (docstring-гүй)
 
-- **AI:** ChatGPT, үнэгүй хувилбар
+- **AI:** ChatGPT (үнэгүй хувилбар), загвар GPT-6
 - **Огноо:** 2026-12-16
 - **Хэлбэр:** Промптыг Claude Code бэлдсэн, би ChatGPT-д өөрөө илгээсэн. ChatGPT-д спецификаци өгөөгүй.
 

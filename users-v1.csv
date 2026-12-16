@@ -1,0 +1,21 @@
+name,email,age,country,role
+Anand Tergel,anand.tergel@example.com,29,Mongolia,admin
+Maria Lindqvist,maria.lindqvist@example.com,34,Sweden,editor
+Kenji Morita,kenji.morita@example.com,41,Japan,viewer
+Solongo Bayar,solongo.bayar@example.com,26,Mongolia,editor
+Lucas Ferreira,lucas.ferreira@example.com,38,Brazil,viewer
+Amina Diallo,amina.diallo@example.com,31,Senegal,viewer
+Tomas Novak,tomas.novak@example.com,45,Czechia,admin
+Priya Raman,priya.raman@example.com,27,India,editor
+Temuulen Gan,temuulen.gan@example.com,33,Mongolia,viewer
+Chloe Bennett,chloe.bennett@example.com,24,Canada,viewer
+Omar Haddad,omar.haddad@example.com,52,Jordan,editor
+Ingrid Solberg,ingrid.solberg@example.com,47,Norway,viewer
+Mateo Vargas,mateo.vargas@example.com,36,Colombia,viewer
+Hana Kovacs,hana.kovacs@example.com,30,Hungary,editor
+Nomin Erdene,nomin.erdene@example.com,22,Mongolia,viewer
+David Okafor,david.okafor@example.com,43,Nigeria,admin
+Elif Yilmaz,elif.yilmaz@example.com,28,Turkey,viewer
+Jonas Weber,jonas.weber@example.com,55,Germany,editor
+Linh Pham,linh.pham@example.com,32,Vietnam,viewer
+Sofia Marino,sofia.marino@example.com,39,Italy,viewer
